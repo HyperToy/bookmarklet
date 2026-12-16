@@ -59,7 +59,7 @@ function articles(html) {
 	});
 }
 
-// 指定 status ID の article から tweetText を取り出し、bookmarklet の
+// 指定 status ID の article から本文の要素を取り出し、bookmarklet の
 // extractText と同じ扱い（img の alt を拾う）で本文にする
 function text(html, statusId) {
 	if (!statusId) {
@@ -73,9 +73,9 @@ function text(html, statusId) {
 		console.error(`status ID ${statusId} を含む article がありません`);
 		process.exit(1);
 	}
-	const index = segment.indexOf('data-testid="tweetText"');
+	const index = segment.indexOf(' lang="');
 	if (index === -1) {
-		console.error("article 内に tweetText がありません");
+		console.error("article 内に本文の要素がありません");
 		process.exit(1);
 	}
 	console.log(plainText(elementHtmlAt(segment, index)));

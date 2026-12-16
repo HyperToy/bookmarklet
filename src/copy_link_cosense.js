@@ -29,7 +29,7 @@
 		const titleBody = titleTweetBody(dt);
 		if (titleBody !== null) {
 			console.warn(
-				"[bookmarklet] tweetText を DOM から取得できず、document.title から抽出しました。改行は失われます。",
+				"[bookmarklet] 本文を DOM から取得できず、document.title から抽出しました。改行は失われます。",
 			);
 			showMessage(
 				"本文を title から抽出しました（改行は失われます）",
@@ -39,7 +39,7 @@
 			return twitterQuote(userMatch[1], du, titleBody);
 		}
 		console.warn(
-			"[bookmarklet] tweetText も document.title も抽出できず、通常のリンクにフォールバックしました。",
+			"[bookmarklet] 本文を DOM からも document.title からも抽出できず、通常のリンクにフォールバックしました。",
 		);
 		showMessage("ツイート本文を取得できませんでした", "red", 3000);
 		return defaultText;
@@ -78,10 +78,13 @@
 			);
 			return null;
 		}
-		const tweetTextElement = article.querySelector('[data-testid="tweetText"]');
+		// 引用先は入れ子の article になる。本文なしの引用で引用先の本文を拾わないよう除く
+		const tweetTextElement = [...article.querySelectorAll("[lang]")].find(
+			(e) => e.closest("article") === article,
+		);
 		if (!tweetTextElement) {
 			console.warn(
-				"[bookmarklet] article 内に tweetText がありません（本文なしの投稿の可能性）",
+				"[bookmarklet] article 内に本文の要素がありません（本文なしの投稿の可能性）",
 			);
 			return null;
 		}
@@ -93,7 +96,7 @@
 		}
 		return body === "" ? cardUrl : `${body}\n${cardUrl}`;
 	};
-	// 末尾の URL はカード表示に置き換えられて tweetText から消える。元 URL は DOM のどこにも
+	// 末尾の URL はカード表示に置き換えられて本文の要素から消える。元 URL は DOM のどこにも
 	// 残っていないので t.co で補い、後で人間が張り替える。
 	const cardLinkUrl = (article, tweetTextElement) => {
 		const card = article.querySelector('[data-testid="card.wrapper"]');
@@ -151,7 +154,7 @@
 			})
 			.join("");
 	const titleTweetBody = (dt) => {
-		const match = dt.match(/さん: 「([\s\S]*)」 \/ X/);
+		const match = dt.match(/さん: 「([\s\S]*?)」? \/ X$/);
 		return match ? match[1] : null;
 	};
 	const isYoutubeDomain = (d) => {
