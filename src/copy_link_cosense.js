@@ -154,7 +154,7 @@
 			})
 			.join("");
 	const titleTweetBody = (dt) => {
-		const match = dt.match(/さん: 「([\s\S]*)」 \/ X/);
+		const match = dt.match(/さん: 「([\s\S]*?)」? \/ X$/);
 		return match ? match[1] : null;
 	};
 	const isYoutubeDomain = (d) => {
