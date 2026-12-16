@@ -40,7 +40,8 @@ node -e 'const s=require("fs").readFileSync("out/<name>.js","utf-8"); console.lo
 
 ## X の本文取得
 
-- 本文は、URL の status ID を含む `article` 内の `[data-testid="tweetText"]`
+- 本文は、URL の status ID を含む `article` 内の `[lang]`。投稿の `article` に `data-testid` は無い
+- 引用先は入れ子の `article`。`[lang]` は `closest("article")` で自分のものに絞る
 - 改行は `<br>` ではなく**テキストノード内の生の `\n`**
 - 絵文字は `img` の `alt`。`textContent` / `innerText` では落ちる
 - 外部リンクは `aria-hidden` の span に完全な URL が入っている。`a.textContent` の末尾 `…` を除去すれば復元できる
